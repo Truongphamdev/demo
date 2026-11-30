@@ -497,7 +497,7 @@ const SCENTS=[
 ];
 // price: giá combo (số, VND). Để null thì hiện "Báo giá khi xác nhận". img: null thì hiện ô chờ ảnh.
 const MACHINES=[
- {name:'Chiba',use:'Dùng cho ô tô',gift:'10ml',giftValue:322920,price:1618920,warranty:12,img:'img/may/chiba-xe.webp'},
+ {name:'Chiba',use:'Dùng cho ô tô',gift:'10ml',giftValue:322920,price:1618920,warranty:12,img:'img/may/chiba-xe.webp',imgWide:'img/may/chiba-xe-wide.webp'},
  {name:'Fuji',use:'Không gian 10 – 40m²',gift:'50ml',giftValue:970920,price:2158920,warranty:24,img:'img/may/fuji.webp'},
  {name:'Aichi',use:'Không gian 10 – 100m²',gift:'100ml',giftValue:1402920,price:3238920,warranty:24,img:'img/may/aichi.webp'}
 ];
@@ -521,7 +521,7 @@ const form=$('orderForm'), promoBox=$('promoBox'), sumRows=$('sumRows'), sumPric
 
 $('scentPicks').innerHTML=SCENTS.map(s=>`<label class="pick scent"><input type="radio" name="scent" value="${s.name}"><span class="mark"><span class="swatch" style="--c1:${s.c[0]};--c2:${s.c[1]}"></span><img class="ing" src="img/scent/${s.name.toLowerCase()}.webp" alt="Nguyên liệu hương ${s.name}" width="640" height="560" loading="lazy"><span class="tick" aria-hidden="true">✓</span></span><h3><span>Hương ${s.name}</span><span><i>—</i> <small>${s.tag}</small></span></h3><p class="notes">${s.notes}</p><p class="feel">${s.feel}</p></label>`).join('')
  +`<label class="pick scent ask"><input type="radio" name="scent" value="${BIZ}"><span class="tick" aria-hidden="true">✓</span><p class="biz-txt">Nếu bạn là doanh nghiệp, cần dòng máy công suất lớn, hãy để lại số điện thoại, nhân viên sẽ liên hệ tư vấn.</p></label>`;
-$('machinePicks').innerHTML=MACHINES.map(m=>`<label class="pick machine"><input type="radio" name="machine" value="${m.name}"><span class="tick" aria-hidden="true">✓</span><div class="m-img">${m.img?`<img src="${m.img}" alt="Máy khuếch tán YOKO ${m.name}" width="720" height="720" loading="lazy">`:'<span>Ảnh đang cập nhật</span>'}</div><div><h3>${m.name}</h3><p class="m-price">${m.price?fmt(m.price):'Báo giá khi xác nhận'}</p><p class="use">${m.use} · Bảo hành ${m.warranty} tháng</p><p class="gift">Tặng <b>${m.gift} tinh dầu</b> trị giá ${fmt(m.giftValue)}</p></div></label>`).join('');
+$('machinePicks').innerHTML=MACHINES.map(m=>`<label class="pick machine"><input type="radio" name="machine" value="${m.name}"><span class="tick" aria-hidden="true">✓</span><div class="m-img">${m.img?`${m.imgWide?`<picture><source media="(min-width:760px)" srcset="${m.imgWide}">`:''}<img src="${m.img}" alt="Máy khuếch tán YOKO ${m.name}" width="720" height="720" loading="lazy">${m.imgWide?'</picture>':''}`:'<span>Ảnh đang cập nhật</span>'}</div><div><h3>${m.name}</h3><p class="m-price">${m.price?fmt(m.price):'Báo giá khi xác nhận'}</p><p class="use">${m.use} · Bảo hành ${m.warranty} tháng</p><p class="gift">Tặng <b>${m.gift} tinh dầu</b> trị giá ${fmt(m.giftValue)}</p></div></label>`).join('');
 
 // ---- 2 nhánh: oil | combo ----
 let branch='oil';
